@@ -111,12 +111,16 @@ if (quoteForm) {
   }
 
   const chips = document.querySelectorAll('.quote-chip');
+  const selectedLabel = document.querySelector('#selected-system-label');
   function updateActiveChip(val) {
     chips.forEach(chip => {
       const match = chip.dataset.system === val;
       chip.classList.toggle('active', match);
       chip.setAttribute('aria-pressed', String(match));
     });
+    if (selectedLabel && select && select.selectedOptions && select.selectedOptions[0]) {
+      selectedLabel.textContent = select.selectedOptions[0].textContent;
+    }
   }
   if (select) {
     updateActiveChip(select.value);
