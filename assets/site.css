@@ -7,6 +7,9 @@
   --line: #d5e0e5;
   --muted: #576d7e;
   --white: #ffffff;
+  --card-shadow: 0 4px 18px -2px rgba(12, 27, 40, 0.05), 0 2px 6px rgba(12, 27, 40, 0.03);
+  --card-hover-shadow: 0 16px 32px -4px rgba(0, 107, 153, 0.15), 0 4px 12px rgba(12, 27, 40, 0.04);
+  --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
@@ -19,7 +22,9 @@
 
 body {
   margin: 0;
-  background: var(--cream);
+  background: radial-gradient(circle at 10% 12%, rgba(0, 107, 153, 0.035) 0%, transparent 45%),
+              radial-gradient(circle at 90% 88%, rgba(12, 27, 40, 0.03) 0%, transparent 50%),
+              var(--cream);
   color: var(--ink);
   font: 400 1rem/1.55 "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -221,20 +226,28 @@ nav > a:hover .nav-chevron {
   min-height: 46px;
   line-height: 1.15;
   border: 1px solid transparent;
-  background: var(--blue);
+  background: linear-gradient(135deg, #0082b8 0%, #006b99 50%, #00567a 100%);
   color: white;
-  border-radius: 4px;
-  padding: 11px 20px;
+  border-radius: 6px;
+  padding: 11px 22px;
   font-weight: 700;
   font-size: 0.94rem;
-  transition: background 0.18s, border-color 0.18s, transform 0.15s, box-shadow 0.18s;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 107, 153, 0.22);
 }
 
 .button:hover {
-  background: var(--blue-hover);
+  background: linear-gradient(135deg, #0093cf 0%, #0077aa 50%, #005d84 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 107, 153, 0.35);
   color: white;
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 107, 153, 0.25);
 }
 
 .button.outline {
@@ -318,6 +331,30 @@ nav > a:hover .nav-chevron {
 
 .slide .photo figcaption {
   display: none;
+}
+
+
+.hero-glass-box {
+  background: linear-gradient(135deg, rgba(12, 27, 40, 0.82) 0%, rgba(6, 15, 24, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: clamp(24px, 4vw, 38px);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.hero .button.outline {
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+}
+
+.hero .button.outline:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .slidecopy {
@@ -1444,7 +1481,31 @@ footer {
     padding-block: 34px;
   }
 
-  .slidecopy {
+  
+.hero-glass-box {
+  background: linear-gradient(135deg, rgba(12, 27, 40, 0.82) 0%, rgba(6, 15, 24, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: clamp(24px, 4vw, 38px);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.hero .button.outline {
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+}
+
+.hero .button.outline:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.slidecopy {
     padding-top: 44px;
     padding-bottom: 110px;
   }
@@ -1495,4 +1556,331 @@ footer {
   .loader {
     display: none !important;
   }
+}
+
+
+/* ============================================================
+   MODERNIZED OPTIONS & INTERACTIVE COMPONENTS
+   ============================================================ */
+.system-select-section {
+  margin-bottom: 16px;
+}
+
+.field-heading {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.quote-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.quote-chip {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8fb 100%);
+  border: 1px solid #d0dee5;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+  box-shadow: 0 1px 3px rgba(12, 27, 40, 0.02);
+}
+
+.quote-chip:hover {
+  background: #edf5f9;
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 107, 153, 0.12);
+}
+
+.quote-chip.active {
+  background: linear-gradient(135deg, #006b99 0%, #0087bf 100%);
+  border-color: #006b99;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 107, 153, 0.28);
+}
+
+.chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8faec0;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.quote-chip:hover .chip-dot {
+  background: var(--blue);
+}
+
+.quote-chip.active .chip-dot {
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+.chip-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.select-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.select-row-text {
+  white-space: nowrap;
+}
+
+.custom-select {
+  flex: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23006B99' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrap input {
+  padding-right: 48px;
+}
+
+.unit-badge {
+  position: absolute;
+  right: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #5c7586;
+  background: #eef4f7;
+  padding: 2px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* System Tiles Modernization */
+.system-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 20px 10px;
+  text-decoration: none;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+  border: 1px solid #d2e0e7;
+  border-radius: 8px;
+  font-weight: 700;
+  line-height: 1.25;
+  font-size: 0.88rem;
+  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(12, 27, 40, 0.02);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tile-icon-wrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #edf4f7 0%, #e1eff6 100%);
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+.tile-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.tile-arrow {
+  font-size: 0.85rem;
+  color: var(--blue);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.system-tile:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #eef6fa 100%);
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -4px rgba(0, 107, 153, 0.16), 0 4px 10px rgba(12, 27, 40, 0.04);
+}
+
+.system-tile:hover .tile-icon-wrap {
+  background: linear-gradient(135deg, #006b99 0%, #0087bf 100%);
+  color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: 0 6px 14px rgba(0, 107, 153, 0.25);
+}
+
+.system-tile:hover .tile-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Modern Finder Cards */
+.finder-cards {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.finder-opt-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbfd 100%);
+  border: 1px solid #d2e0e7;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  box-shadow: 0 1px 4px rgba(12, 27, 40, 0.02);
+}
+
+.finder-opt-card:hover {
+  border-color: var(--blue);
+  background: #f0f7fb;
+  transform: translateX(4px);
+  box-shadow: 0 6px 16px rgba(0, 107, 153, 0.1);
+}
+
+.finder-opt-card.active {
+  border-color: var(--blue);
+  background: linear-gradient(135deg, rgba(0, 107, 153, 0.08) 0%, rgba(0, 107, 153, 0.02) 100%);
+  border-left: 4px solid var(--blue);
+  box-shadow: 0 4px 14px rgba(0, 107, 153, 0.12);
+}
+
+.finder-opt-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: #edf4f7;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  transition: all 0.24s;
+}
+
+.finder-opt-card:hover .finder-opt-icon,
+.finder-opt-card.active .finder-opt-icon {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.finder-opt-info strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.finder-opt-info small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.finder-matches-card {
+  background: linear-gradient(145deg, #f2f7fa 0%, #e6f1f7 100%);
+  border: 1px solid #cfdfe8;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 14px;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.matches-title {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+/* Steps Badges */
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #006b99 0%, #0087bf 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 12px rgba(0, 107, 153, 0.25);
+}
+
+.steps > div {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fcfe 100%);
+  border: 1px solid #d2e0e7;
+  border-radius: 8px;
+  padding: 26px 22px;
+  position: relative;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(12, 27, 40, 0.02);
+}
+
+.steps > div:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue);
+  box-shadow: 0 12px 24px -4px rgba(0, 107, 153, 0.12);
+}
+
+/* Modern Contact Navy Banner */
+.contact {
+  background: radial-gradient(circle at 85% 45%, rgba(0, 107, 153, 0.35) 0%, transparent 60%),
+              linear-gradient(135deg, #06111a 0%, #0c1b28 50%, #0e2940 100%);
+  color: white;
+  padding-block: clamp(44px, 6vw, 80px);
+  margin-top: 30px;
+  border-top: 1px solid rgba(0, 107, 153, 0.25);
 }

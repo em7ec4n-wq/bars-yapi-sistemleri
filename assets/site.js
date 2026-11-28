@@ -110,6 +110,28 @@ if (quoteForm) {
     if (optionMatch) select.value = initialSlug;
   }
 
+  const chips = document.querySelectorAll('.quote-chip');
+  function updateActiveChip(val) {
+    chips.forEach(chip => {
+      const match = chip.dataset.system === val;
+      chip.classList.toggle('active', match);
+      chip.setAttribute('aria-pressed', String(match));
+    });
+  }
+  if (select) {
+    updateActiveChip(select.value);
+    select.addEventListener('change', () => updateActiveChip(select.value));
+  }
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      if (select) {
+        select.value = chip.dataset.system;
+        updateActiveChip(chip.dataset.system);
+        quoteForm.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+  });
+
   const summary = document.querySelector('#summary');
   const sendBtn = document.querySelector('#send');
   const numbers = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -189,8 +211,24 @@ if (finder) {
     ],
   };
 
+  const finderCards = document.querySelectorAll('.finder-opt-card');
+  function updateFinderCards(val) {
+    finderCards.forEach(card => {
+      const match = card.dataset.val === val;
+      card.classList.toggle('active', match);
+      card.setAttribute('aria-pressed', String(match));
+    });
+  }
+  finderCards.forEach(card => {
+    card.addEventListener('click', () => {
+      finder.value = card.dataset.val;
+      finder.dispatchEvent(new Event('change'));
+    });
+  });
+
   const results = document.querySelector('#matches');
   finder.addEventListener('change', () => {
+    updateFinderCards(finder.value);
     const matches = options[finder.value];
     if (!matches) {
       if (results) results.textContent = 'Sonuçlar burada görünecek.';
