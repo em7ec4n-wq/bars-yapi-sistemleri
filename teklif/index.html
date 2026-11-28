@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proje Teklifi | BARS Alüminyum</title>
+  <meta name="description" content="Ölçüleri girin, yaklaşık alanı hesaplayın ve BARS’a WhatsApp üzerinden proje özeti gönderin.">
+  <meta property="og:title" content="Proje Teklifi | BARS Alüminyum">
+  <meta property="og:description" content="Ölçüleri girin, alanı hesaplayın ve BARS’a WhatsApp üzerinden proje özeti gönderin.">
+  <meta property="og:image" content="https://bars-yapi-sistemleri.onizlememerkezi.com/assets/giyotin-cam-balkon.webp">
+  <meta property="og:url" content="https://bars-yapi-sistemleri.onizlememerkezi.com/teklif/">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://bars-yapi-sistemleri.onizlememerkezi.com/teklif/">
+  <link rel="icon" href="/assets/bars-isaret.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Proje Teklifi ve Hesaplama Aracı",
+    "url": "https://bars-yapi-sistemleri.onizlememerkezi.com/teklif/",
+    "publisher": {
+      "@type": "LocalBusiness",
+      "name": "BARS Alüminyum Yapı Sistemleri",
+      "telephone": "+905365415618"
+    }
+  }
+  </script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+
+  <header>
+    <div class="nav wrap">
+      <a class="brand" href="/" aria-label="BARS Alüminyum Yapı Sistemleri Ana Sayfa">
+        <img class="brand-logo" src="/assets/BARS-Logo-Seffaf.png" width="160" height="52" alt="BARS Alüminyum Logo">
+      </a>
+      <button type="button" class="menu" aria-expanded="false" aria-controls="mainnav">Menü</button>
+      <nav aria-label="Ana menü" id="mainnav">
+        <a href="/">Ana Sayfa</a>
+        <a href="/sistemler/">Sistemler</a>
+        <a href="/uygulamalar/">Uygulamalar</a>
+        <a href="/hakkimizda/">Hakkımızda</a>
+        <a href="/iletisim/">İletişim</a>
+        <a class="button" href="/teklif/" aria-current="page">Teklif Al</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="intro wrap">
+      <span class="eyebrow">BARS YAPI SİSTEMLERİ</span>
+      <h1>Proje Teklifi</h1>
+      <p>Sisteminizi seçin, yaklaşık açıklık ölçülerini girin ve projeniz için anında WhatsApp üzerinden ön görüşme başlatın.</p>
+    </section>
+
+    <section class="wrap section" id="planla">
+      <div class="planner">
+        <div>
+          <span class="eyebrow">TEKLİF ARACI</span>
+          <h2>Projenizi planlayın.</h2>
+          <p>Yaklaşık açıklık ölçülerini girin. Alanı hesaplayıp proje bilgilerinizi doğrudan WhatsApp mesajına aktarın.</p>
+          <form id="quote">
+            <label>Sistem
+              <select name="sistem" required>
+                <option value="">Sistem seçin</option>
+                <option value="giyotin-cam-balkon">Giyotin Cam Balkon</option>
+                <option value="kis-bahcesi">Kış Bahçesi</option>
+                <option value="ruzgar-kirici">Rüzgâr Kırıcı</option>
+                <option value="aluminyum-sistemleri">Alüminyum Sistemleri</option>
+                <option value="ofis-bolme">Ofis Bölme</option>
+                <option value="fotoselli-kapi">Fotoselli Kapı</option>
+              </select>
+            </label>
+            <div class="fields">
+              <label>Genişlik (cm)
+                <input name="en" type="number" min="1" max="100000" step="any" placeholder="300" required>
+              </label>
+              <label>Yükseklik (cm)
+                <input name="boy" type="number" min="1" max="100000" step="any" placeholder="250" required>
+              </label>
+            </div>
+            <div class="fields-opt">
+              <label>İl / ilçe (isteğe bağlı)
+                <input name="sehir" maxlength="90" placeholder="Örn. İstanbul / Küçükçekmece">
+              </label>
+              <label>Proje notu (isteğe bağlı)
+                <input name="not" maxlength="600" placeholder="Örn. Kafe terasına uygulama">
+              </label>
+            </div>
+            <button class="button" type="submit">Özeti Oluştur &rarr;</button>
+          </form>
+        </div>
+
+        <div class="result">
+          <div class="result-body">
+            <span class="eyebrow">PROJE ÖZETİ</span>
+            <div id="summary" aria-live="polite">
+              <small>Örnek &middot; Giyotin Cam Balkon</small>
+              <strong>7,50 m²</strong>
+              <p>300 &times; 250 cm</p>
+            </div>
+            <p>Alan, ön görüşme için yaklaşık değerdir. Kesin ölçü ve keşif detayları projeye göre yerinde belirlenir.</p>
+          </div>
+          <a class="button whatsapp-btn" id="send" hidden target="_blank" rel="noopener">WhatsApp ile İlet &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bilgilendirme -->
+    <section class="wrap section" style="padding-top: 0;">
+      <p style="color: var(--muted); font-size: 0.94rem;">İletişim ve veri güvenliği akışı hakkında detaylı bilgi için <a href="/yasal-bilgilendirme/" style="color: var(--blue); text-decoration: underline;">Yasal Bilgilendirme</a> sayfamızı inceleyebilirsiniz.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <b>BARS Alüminyum Yapı Sistemleri</b>
+        <p>Halkalı Merkez Mahallesi, Zeynebiye Caddesi No: 104/A, Küçükçekmece, İstanbul 34303</p>
+        <a href="tel:+905365415618">0536 541 56 18</a>
+      </div>
+      <div>
+        <b>Sistemler</b>
+        <a href="/sistemler/giyotin-cam-balkon/">Giyotin Cam Balkon</a>
+        <a href="/sistemler/kis-bahcesi/">Kış Bahçesi</a>
+        <a href="/sistemler/ruzgar-kirici/">Rüzgâr Kırıcı</a>
+        <a href="/sistemler/aluminyum-sistemleri/">Alüminyum Sistemleri</a>
+        <a href="/sistemler/ofis-bolme/">Ofis Bölme</a>
+        <a href="/sistemler/fotoselli-kapi/">Fotoselli Kapı</a>
+      </div>
+      <div>
+        <b>BARS</b>
+        <a href="/hakkimizda/">Hakkımızda</a>
+        <a href="/uygulamalar/">Uygulamalar</a>
+        <a href="/yasal-bilgilendirme/">Yasal Bilgilendirme</a>
+        <a href="https://www.instagram.com/barsyapisistemleri/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="floatwa" href="https://wa.me/905365415618?text=Merhaba%2C%20BARS%20yap%C4%B1%20sistemleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." aria-label="WhatsApp’tan Yaz" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path fill="currentColor" d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.5-1.4A10 10 0 1 0 12 2m0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20m4.4-5c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.2.1-.3.1-.6 0a6 6 0 0 1-2.9-2.6c-.2-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.1-.5l-.7-1.8c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.3-.8.8-.8 1.9s.8 2.2 1 2.4c.1.1 1.6 2.4 3.9 3.4l1.3.5c.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1z"/>
+    </svg>
+    <span>WhatsApp’tan Yaz</span>
+  </a>
+</body>
+</html>
