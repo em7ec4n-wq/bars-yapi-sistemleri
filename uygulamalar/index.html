@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="tr">
 <head>
+  <script>
+    (function() {
+      var isGh = location.hostname.endsWith('github.io') && location.pathname.startsWith('/bars-yapi-sistemleri');
+      var base = isGh ? '/bars-yapi-sistemleri/' : '/';
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Uygulamalar | BARS Alüminyum</title>
@@ -11,8 +18,8 @@
   <meta property="og:url" content="https://bars-yapi-sistemleri.onizlememerkezi.com/uygulamalar/">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://bars-yapi-sistemleri.onizlememerkezi.com/uygulamalar/">
-  <link rel="icon" href="/assets/bars-isaret.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="assets/bars-isaret.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,24 +33,24 @@
     }
   }
   </script>
-  <script src="/assets/site.js" defer></script>
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#icerik">İçeriğe geç</a>
 
   <header>
     <div class="nav wrap">
-      <a class="brand" href="/" aria-label="BARS Alüminyum Yapı Sistemleri Ana Sayfa">
-        <img class="brand-logo" src="/assets/BARS-Logo-Seffaf.png" width="160" height="52" alt="BARS Alüminyum Logo">
+      <a class="brand" href="./" aria-label="BARS Alüminyum Yapı Sistemleri Ana Sayfa">
+        <img class="brand-logo" src="assets/BARS-Logo-Seffaf.png" width="160" height="52" alt="BARS Alüminyum Logo">
       </a>
       <button type="button" class="menu" aria-expanded="false" aria-controls="mainnav">Menü</button>
       <nav aria-label="Ana menü" id="mainnav">
-        <a href="/">Ana Sayfa</a>
-        <a href="/sistemler/">Sistemler</a>
-        <a href="/uygulamalar/" aria-current="page">Uygulamalar</a>
-        <a href="/hakkimizda/">Hakkımızda</a>
-        <a href="/iletisim/">İletişim</a>
-        <a class="button" href="/teklif/">Teklif Al</a>
+        <a href="./">Ana Sayfa</a>
+        <a href="sistemler/">Sistemler</a>
+        <a href="uygulamalar/" aria-current="page">Uygulamalar</a>
+        <a href="hakkimizda/">Hakkımızda</a>
+        <a href="iletisim/">İletişim</a>
+        <a class="button" href="teklif/">Teklif Al</a>
       </nav>
     </div>
   </header>
@@ -59,9 +66,9 @@
       <div class="cards">
         <!-- 1: Restoran & Kafe -->
         <article class="card">
-          <a href="/sistemler/giyotin-cam-balkon/">
+          <a href="sistemler/giyotin-cam-balkon/">
             <figure class="photo">
-              <img src="/assets/giyotin-cam-balkon.webp" alt="Restoran ve kafe konsept uygulaması" loading="lazy">
+              <img src="assets/giyotin-cam-balkon.webp" alt="Restoran ve kafe konsept uygulaması" loading="lazy">
               <figcaption>Konsept görsel</figcaption>
             </figure>
             <div class="card-content">
@@ -75,9 +82,9 @@
 
         <!-- 2: Konut & Balkon -->
         <article class="card">
-          <a href="/sistemler/aluminyum-sistemleri/">
+          <a href="sistemler/aluminyum-sistemleri/">
             <figure class="photo">
-              <img src="/assets/aluminyum-sistemleri.webp" alt="Konut ve balkon konsept uygulaması" loading="lazy">
+              <img src="assets/aluminyum-sistemleri.webp" alt="Konut ve balkon konsept uygulaması" loading="lazy">
               <figcaption>Konsept görsel</figcaption>
             </figure>
             <div class="card-content">
@@ -91,9 +98,9 @@
 
         <!-- 3: Ofis & İş Yeri -->
         <article class="card">
-          <a href="/sistemler/ofis-bolme/">
+          <a href="sistemler/ofis-bolme/">
             <figure class="photo">
-              <img src="/assets/ofis-bolme.webp" alt="Ofis ve iş yeri konsept uygulaması" loading="lazy">
+              <img src="assets/ofis-bolme.webp" alt="Ofis ve iş yeri konsept uygulaması" loading="lazy">
               <figcaption>Konsept görsel</figcaption>
             </figure>
             <div class="card-content">
@@ -107,9 +114,9 @@
 
         <!-- 4: Kış Bahçesi -->
         <article class="card">
-          <a href="/sistemler/kis-bahcesi/">
+          <a href="sistemler/kis-bahcesi/">
             <figure class="photo">
-              <img src="/assets/kis-bahcesi.webp" alt="Kış bahçesi konsept uygulaması" loading="lazy">
+              <img src="assets/kis-bahcesi.webp" alt="Kış bahçesi konsept uygulaması" loading="lazy">
               <figcaption>Konsept görsel</figcaption>
             </figure>
             <div class="card-content">
@@ -123,9 +130,9 @@
 
         <!-- 5: Açık Teras & Rüzgâr Kırıcı -->
         <article class="card">
-          <a href="/sistemler/ruzgar-kirici/">
+          <a href="sistemler/ruzgar-kirici/">
             <figure class="photo">
-              <img src="/assets/ruzgar-kirici.webp" alt="Teras rüzgâr kırıcı konsept uygulaması" loading="lazy">
+              <img src="assets/ruzgar-kirici.webp" alt="Teras rüzgâr kırıcı konsept uygulaması" loading="lazy">
               <figcaption>Konsept görsel</figcaption>
             </figure>
             <div class="card-content">
@@ -139,9 +146,9 @@
 
         <!-- 6: Ticari Girişler & Fotoselli Kapı -->
         <article class="card">
-          <a href="/sistemler/fotoselli-kapi/">
+          <a href="sistemler/fotoselli-kapi/">
             <figure class="photo">
-              <img src="/assets/fotoselli-kapi.webp" alt="Ticari giriş fotoselli kapı konsept uygulaması" loading="lazy">
+              <img src="assets/fotoselli-kapi.webp" alt="Ticari giriş fotoselli kapı konsept uygulaması" loading="lazy">
               <figcaption>Konsept görsel</figcaption>
             </figure>
             <div class="card-content">
@@ -169,7 +176,7 @@
           <p>İstanbul’dan Türkiye geneline. Ölçülerinizi ve uygulama alanını paylaşın.</p>
         </div>
         <div class="contact-actions">
-          <a class="button" href="/teklif/">Teklif Hazırla &rarr;</a>
+          <a class="button" href="teklif/">Teklif Hazırla &rarr;</a>
           <a class="button outline" href="tel:+905365415618">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>0536 541 56 18</span>
@@ -188,18 +195,18 @@
       </div>
       <div>
         <b>Sistemler</b>
-        <a href="/sistemler/giyotin-cam-balkon/">Giyotin Cam Balkon</a>
-        <a href="/sistemler/kis-bahcesi/">Kış Bahçesi</a>
-        <a href="/sistemler/ruzgar-kirici/">Rüzgâr Kırıcı</a>
-        <a href="/sistemler/aluminyum-sistemleri/">Alüminyum Sistemleri</a>
-        <a href="/sistemler/ofis-bolme/">Ofis Bölme</a>
-        <a href="/sistemler/fotoselli-kapi/">Fotoselli Kapı</a>
+        <a href="sistemler/giyotin-cam-balkon/">Giyotin Cam Balkon</a>
+        <a href="sistemler/kis-bahcesi/">Kış Bahçesi</a>
+        <a href="sistemler/ruzgar-kirici/">Rüzgâr Kırıcı</a>
+        <a href="sistemler/aluminyum-sistemleri/">Alüminyum Sistemleri</a>
+        <a href="sistemler/ofis-bolme/">Ofis Bölme</a>
+        <a href="sistemler/fotoselli-kapi/">Fotoselli Kapı</a>
       </div>
       <div>
         <b>BARS</b>
-        <a href="/hakkimizda/">Hakkımızda</a>
-        <a href="/uygulamalar/">Uygulamalar</a>
-        <a href="/yasal-bilgilendirme/">Yasal Bilgilendirme</a>
+        <a href="hakkimizda/">Hakkımızda</a>
+        <a href="uygulamalar/">Uygulamalar</a>
+        <a href="yasal-bilgilendirme/">Yasal Bilgilendirme</a>
         <a href="https://www.instagram.com/barsyapisistemleri/" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>

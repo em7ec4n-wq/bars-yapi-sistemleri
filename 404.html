@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="tr">
 <head>
+  <script>
+    (function() {
+      var isGh = location.hostname.endsWith('github.io') && location.pathname.startsWith('/bars-yapi-sistemleri');
+      var base = isGh ? '/bars-yapi-sistemleri/' : '/';
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sayfa Bulunamadı (404) | BARS Alüminyum</title>
@@ -11,26 +18,26 @@
   <meta property="og:url" content="https://bars-yapi-sistemleri.onizlememerkezi.com/404.html">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://bars-yapi-sistemleri.onizlememerkezi.com/404.html">
-  <link rel="icon" href="/assets/bars-isaret.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
-  <script src="/assets/site.js" defer></script>
+  <link rel="icon" href="assets/bars-isaret.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#icerik">İçeriğe geç</a>
 
   <header>
     <div class="nav wrap">
-      <a class="brand" href="/" aria-label="BARS Alüminyum Yapı Sistemleri Ana Sayfa">
-        <img class="brand-logo" src="/assets/BARS-Logo-Seffaf.png" width="160" height="52" alt="BARS Alüminyum Logo">
+      <a class="brand" href="./" aria-label="BARS Alüminyum Yapı Sistemleri Ana Sayfa">
+        <img class="brand-logo" src="assets/BARS-Logo-Seffaf.png" width="160" height="52" alt="BARS Alüminyum Logo">
       </a>
       <button type="button" class="menu" aria-expanded="false" aria-controls="mainnav">Menü</button>
       <nav aria-label="Ana menü" id="mainnav">
-        <a href="/">Ana Sayfa</a>
-        <a href="/sistemler/">Sistemler</a>
-        <a href="/uygulamalar/">Uygulamalar</a>
-        <a href="/hakkimizda/">Hakkımızda</a>
-        <a href="/iletisim/">İletişim</a>
-        <a class="button" href="/teklif/">Teklif Al</a>
+        <a href="./">Ana Sayfa</a>
+        <a href="sistemler/">Sistemler</a>
+        <a href="uygulamalar/">Uygulamalar</a>
+        <a href="hakkimizda/">Hakkımızda</a>
+        <a href="iletisim/">İletişim</a>
+        <a class="button" href="teklif/">Teklif Al</a>
       </nav>
     </div>
   </header>
@@ -40,7 +47,7 @@
       <span class="eyebrow">HATA 404</span>
       <h1 style="font-size: clamp(3rem, 6vw, 5rem);">Sayfa Bulunamadı</h1>
       <p style="margin-inline: auto; margin-block: 16px 28px;">Ulaşmaya çalıştığınız sayfa taşınmış, silinmiş veya adresi değişmiş olabilir.</p>
-      <a class="button" href="/">Ana Sayfaya Dön &rarr;</a>
+      <a class="button" href="./">Ana Sayfaya Dön &rarr;</a>
     </section>
   </main>
 
@@ -53,18 +60,18 @@
       </div>
       <div>
         <b>Sistemler</b>
-        <a href="/sistemler/giyotin-cam-balkon/">Giyotin Cam Balkon</a>
-        <a href="/sistemler/kis-bahcesi/">Kış Bahçesi</a>
-        <a href="/sistemler/ruzgar-kirici/">Rüzgâr Kırıcı</a>
-        <a href="/sistemler/aluminyum-sistemleri/">Alüminyum Sistemleri</a>
-        <a href="/sistemler/ofis-bolme/">Ofis Bölme</a>
-        <a href="/sistemler/fotoselli-kapi/">Fotoselli Kapı</a>
+        <a href="sistemler/giyotin-cam-balkon/">Giyotin Cam Balkon</a>
+        <a href="sistemler/kis-bahcesi/">Kış Bahçesi</a>
+        <a href="sistemler/ruzgar-kirici/">Rüzgâr Kırıcı</a>
+        <a href="sistemler/aluminyum-sistemleri/">Alüminyum Sistemleri</a>
+        <a href="sistemler/ofis-bolme/">Ofis Bölme</a>
+        <a href="sistemler/fotoselli-kapi/">Fotoselli Kapı</a>
       </div>
       <div>
         <b>BARS</b>
-        <a href="/hakkimizda/">Hakkımızda</a>
-        <a href="/uygulamalar/">Uygulamalar</a>
-        <a href="/yasal-bilgilendirme/">Yasal Bilgilendirme</a>
+        <a href="hakkimizda/">Hakkımızda</a>
+        <a href="uygulamalar/">Uygulamalar</a>
+        <a href="yasal-bilgilendirme/">Yasal Bilgilendirme</a>
         <a href="https://www.instagram.com/barsyapisistemleri/" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>

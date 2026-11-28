@@ -12,14 +12,13 @@ ACCOUNT_ID = "422ee96d18f54ebcd1b12a961c4ea0a5"
 TOKEN = "cfoat_NmBheYBSZhMtQVE-CTYKAlAQFVezaaif18mHa30zOGc.yYaBKfaMCVRhNeHDazYIl0WXu8VjGMVj1lA_IArPJNA"
 CUSTOM_DOMAIN = f"{PROJECT}.onizlememerkezi.com"
 
-# Clean env to let Wrangler use default.toml OAuth credentials
 env = os.environ.copy()
+env["CLOUDFLARE_ACCOUNT_ID"] = ACCOUNT_ID
 env.pop("CLOUDFLARE_API_TOKEN", None)
-env.pop("CLOUDFLARE_ACCOUNT_ID", None)
 env["npm_config_cache"] = "/tmp/npm-cache"
 
 print(f"[*] Starting Cloudflare Pages deployment for {PROJECT}...")
-max_retries = 10
+max_retries = 15
 deployed = False
 
 for i in range(1, max_retries + 1):
@@ -38,11 +37,12 @@ for i in range(1, max_retries + 1):
         break
     else:
         err = res.stderr + "\n" + res.stdout
-        if "10429" in err or "Rate limited" in err:
-            print("  [WAIT] Rate limited (code 10429), waiting 15 seconds before retry...")
-            time.sleep(15)
+        print(f"  Attempt {i} result:\n" + err[-400:])
+        if "10429" in err or "Rate limited" in err or "429" in err:
+            wait_time = 25
+            print(f"  [WAIT] Rate limited by Cloudflare API (code 10429). Waiting {wait_time}s before next attempt...")
+            time.sleep(wait_time)
         else:
-            print("  [ERROR] Output:", err[-300:])
             time.sleep(10)
 
 if not deployed:
@@ -50,7 +50,7 @@ if not deployed:
     sys.exit(1)
 else:
     # Attach Custom Domain
-    print("[*] Attaching domain to Pages project...")
+    print("[*] Attaching custom domain to Pages project...")
     url = f"https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/pages/projects/{PROJECT}/domains"
     headers = {
         "Authorization": f"Bearer {TOKEN}",
@@ -62,7 +62,7 @@ else:
     try:
         with urllib.request.urlopen(req) as resp:
             result = json.loads(resp.read().decode("utf-8"))
-            print("[OK] Custom domain attached:", result.get("success", False))
+            print("[OK] Custom domain attached successfully:", result.get("success", False))
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8")
         print(f"[INFO] Domain attach response: {body}")

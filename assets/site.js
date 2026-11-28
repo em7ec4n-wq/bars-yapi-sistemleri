@@ -26,7 +26,7 @@ try {
     overlay.className = 'loader';
     overlay.setAttribute('aria-hidden', 'true');
     const logo = document.createElement('img');
-    logo.src = '/assets/BARS-Logo-Seffaf.png';
+    logo.src = new URL('assets/BARS-Logo-Seffaf.png', document.baseURI).href;
     logo.alt = 'BARS Alüminyum';
     logo.addEventListener('error', () => {
       if (overlay.parentNode) overlay.remove();
@@ -199,7 +199,7 @@ if (finder) {
     if (results) {
       results.replaceChildren(...matches.map(([slug, title]) => {
         const link = document.createElement('a');
-        link.href = '/sistemler/' + slug + '/';
+        link.href = new URL('sistemler/' + slug + '/', document.baseURI).href;
         link.className = 'match-pill';
         link.innerHTML = title + ' <span aria-hidden="true">&rarr;</span>';
         return link;
